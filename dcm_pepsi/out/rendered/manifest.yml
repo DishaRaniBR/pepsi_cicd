@@ -1,0 +1,102 @@
+manifest_version: 2
+type: DCM_PROJECT
+default_target: DCM_METADATA
+targets:
+  PEPSI_DCM_CICD:
+    account_identifier: PWAVGPH-VR50524
+    project_name: CICD_METADATA.DCM_CONFIG.DCM_PEPSI_CICD
+    project_owner: ACCOUNTADMIN
+    templating_config: cicd
+  DCM_METADATA:
+    account_identifier: PWAVGPH-VR50524
+    project_name: CICD_METADATA.DCM_CONFIG.DCM_PEPSI_DCM_PROJECT
+    project_owner: ACCOUNTADMIN
+    templating_config: dcm_project
+  PEPSI_DCM_DEV:
+    account_identifier: PWAVGPH-VR50524
+    project_name: CICD_METADATA.DCM_CONFIG.DCM_PEPSI_DEV
+    project_owner: ACCOUNTADMIN
+    templating_config: dev
+  PEPSI_DCM_MAIN:
+    account_identifier: PWAVGPH-VR50524
+    project_name: CICD_METADATA.DCM_CONFIG.DCM_PEPSI_MAIN
+    project_owner: ACCOUNTADMIN
+    templating_config: main
+  PEPSI_DCM_QA:
+    account_identifier: PWAVGPH-VR50524
+    project_name: CICD_METADATA.DCM_CONFIG.DCM_PEPSI_QA
+    project_owner: ACCOUNTADMIN
+    templating_config: qa
+templating:
+  defaults:
+    project_owner_role: ACCOUNTADMIN
+    warehouse: github_cicd_demo_wh
+  configurations:
+    cicd:
+      environment: cicd
+      env_suffix: _cicd
+      database: PEPSI_DEVOPS_DB_CICD
+      schemas:
+      - UTILITIES
+      - PATIENTS
+      - MANAGEMENT
+      project_name: CICD_METADATA.DCM_CONFIG.DCM_PEPSI_CICD
+      project_owner: ACCOUNTADMIN
+      roles:
+        DBA_ADMIN: DBA_ADMIN
+        DBA_FR: DBA_FR
+      is_default_target: false
+    dcm_project:
+      environment: dcm_project
+      env_suffix: _dcm_project
+      database: CICD_METADATA
+      schemas:
+      - DCM_CONFIG
+      project_name: CICD_METADATA.DCM_CONFIG.DCM_PEPSI_DCM_PROJECT
+      project_owner: ACCOUNTADMIN
+      roles:
+        DBA_ADMIN: DBA_ADMIN
+        DBA_FR: DBA_FR
+      is_default_target: true
+    dev:
+      environment: dev
+      env_suffix: _dev
+      database: PEPSI_DEVOPS_DB_DEV
+      schemas:
+      - UTILITIES
+      - PATIENTS
+      - MANAGEMENT
+      project_name: CICD_METADATA.DCM_CONFIG.DCM_PEPSI_DEV
+      project_owner: ACCOUNTADMIN
+      roles:
+        DBA_ADMIN: DBA_ADMIN
+        DBA_FR: DBA_FR
+      is_default_target: false
+    main:
+      environment: main
+      env_suffix: _main
+      database: PEPSI_DEVOPS_DB_MAIN
+      schemas:
+      - UTILITIES
+      - PATIENTS
+      - MANAGEMENT
+      project_name: CICD_METADATA.DCM_CONFIG.DCM_PEPSI_MAIN
+      project_owner: ACCOUNTADMIN
+      roles:
+        DBA_ADMIN: DBA_ADMIN
+        DBA_FR: DBA_FR
+      is_default_target: false
+    qa:
+      environment: qa
+      env_suffix: _qa
+      database: PEPSI_DEVOPS_DB_QA
+      schemas:
+      - UTILITIES
+      - PATIENTS
+      - MANAGEMENT
+      project_name: CICD_METADATA.DCM_CONFIG.DCM_PEPSI_QA
+      project_owner: ACCOUNTADMIN
+      roles:
+        DBA_ADMIN: DBA_ADMIN
+        DBA_FR: DBA_FR
+      is_default_target: false
